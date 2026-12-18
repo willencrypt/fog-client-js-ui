@@ -70,6 +70,11 @@ bootstrap_keys/
 bootstrap_server_workload_*/
 mult_keys/
 mult_server_workload_*/
+afford_keys/
+afford_server_workload_*/
+js-apps/**/.data/
+ward_keys/
+ward_server_workload_*/
 plaintext_add_keys/
 plaintext_add_server_workload_*/
 simple_ops_keys/

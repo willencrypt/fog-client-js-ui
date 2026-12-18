@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "fhe-application-design": {
+      "source": "NiobiumInc/niobium-skills",
+      "sourceType": "github",
+      "skillPath": "skills/fhe-application-design/SKILL.md",
+      "computedHash": "85eacfe0459ab0aff298a900a2f3d3b60b818f4af17466d588293c75b04e72f9"
+    }
+  }
+}

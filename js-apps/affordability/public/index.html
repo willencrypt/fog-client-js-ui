@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threshold — private rent-to-income</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <header>
+        <p class="mark">Threshold</p>
+        <p class="lede">The 30% rule, without the W-2.</p>
+      </header>
+
+      <main>
+        <section class="copy">
+          <h1>Will this lease clear the bar?</h1>
+          <p>
+            Landlords ask for income. You would rather not email a salary.
+            Threshold encrypts the number on this machine, asks the Niobium Fog
+            to score rent against income, and decrypts only the ratio here.
+          </p>
+          <p class="fine">
+            Fog sees ciphertexts. The listing rent is public. Your salary never
+            crosses the wire in the clear.
+          </p>
+        </section>
+
+        <section class="panel">
+          <form id="form">
+            <label>
+              <span>Annual salary</span>
+              <input
+                id="income"
+                name="income"
+                type="number"
+                min="1"
+                step="1"
+                value="92000"
+                required
+              />
+            </label>
+            <label>
+              <span>Monthly rent</span>
+              <input
+                id="rent"
+                name="rent"
+                type="number"
+                min="0"
+                step="1"
+                value="3100"
+                required
+              />
+            </label>
+            <button type="submit" id="submit">Check without sharing salary</button>
+          </form>
+
+          <div id="status" class="status" hidden></div>
+          <pre id="log" class="log" hidden></pre>
+
+          <div id="result" class="result" hidden>
+            <p class="verdict" id="verdict"></p>
+            <p class="score" id="score"></p>
+            <p class="note" id="note"></p>
+            <p class="landlord" id="landlord"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

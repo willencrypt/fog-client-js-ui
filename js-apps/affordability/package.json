@@ -1,0 +1,8 @@
+{
+  "name": "threshold",
+  "private": true,
+  "description": "Landlord rent-to-income check. JS facade over Niobium Fog.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

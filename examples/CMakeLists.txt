@@ -44,6 +44,38 @@ set_openfhe_rpath(mult_server)
 set_openfhe_rpath(mult_decrypt)
 
 # ==============================================================================
+# Affordability example — landlord rent-to-income (client / server / decrypt)
+# ==============================================================================
+
+add_executable(afford_client  affordability/client.cpp)
+add_executable(afford_server  affordability/server.cpp)
+add_executable(afford_decrypt affordability/decrypt.cpp)
+
+target_link_libraries(afford_client  PRIVATE niobium_fhetch)
+target_link_libraries(afford_server  PRIVATE niobium_fhetch)
+target_link_libraries(afford_decrypt PRIVATE niobium_fhetch)
+
+set_openfhe_rpath(afford_client)
+set_openfhe_rpath(afford_server)
+set_openfhe_rpath(afford_decrypt)
+
+# ==============================================================================
+# Ward example — VA outreach score (client / server / decrypt)
+# ==============================================================================
+
+add_executable(ward_client  ward/client.cpp)
+add_executable(ward_server  ward/server.cpp)
+add_executable(ward_decrypt ward/decrypt.cpp)
+
+target_link_libraries(ward_client  PRIVATE niobium_fhetch)
+target_link_libraries(ward_server  PRIVATE niobium_fhetch)
+target_link_libraries(ward_decrypt PRIVATE niobium_fhetch)
+
+set_openfhe_rpath(ward_client)
+set_openfhe_rpath(ward_server)
+set_openfhe_rpath(ward_decrypt)
+
+# ==============================================================================
 # Simple ops example — client / server / decrypt
 # ==============================================================================
 

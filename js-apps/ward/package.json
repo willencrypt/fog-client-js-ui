@@ -1,0 +1,8 @@
+{
+  "name": "ward",
+  "private": true,
+  "description": "VA outreach score. JS facade over Niobium Fog.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

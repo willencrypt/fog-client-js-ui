@@ -1,0 +1,235 @@
+:root {
+  --paper: #f3ecdf;
+  --ink: #1c1914;
+  --mute: #6a6256;
+  --line: #d7cbb6;
+  --pass: #2c5a3b;
+  --fail: #8a2d1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.frame {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.mark {
+  margin: 0;
+  letter-spacing: 0.08em;
+  word-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+.lede {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  padding-top: 40px;
+  align-items: start;
+}
+
+.copy,
+.panel {
+  min-width: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel form {
+  order: 0;
+}
+
+.panel .status {
+  order: 1;
+}
+
+.panel .result {
+  order: 2;
+}
+
+.panel .log {
+  order: 3;
+}
+
+h1 {
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 500;
+  margin: 0 0 20px;
+  overflow-wrap: break-word;
+}
+
+.copy p {
+  margin: 0 0 16px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.fine {
+  color: var(--mute);
+  font-size: 15px !important;
+}
+
+form {
+  display: grid;
+  gap: 18px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+label span {
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  word-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  padding: 8px 0;
+  font: inherit;
+  font-size: 28px;
+}
+
+input:focus {
+  outline: none;
+  border-bottom-width: 2px;
+}
+
+button {
+  margin-top: 8px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 16px;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+.status,
+.note {
+  margin: 20px 0 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.log {
+  margin: 12px 0 0;
+  max-height: 180px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--mute);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.result {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.verdict {
+  margin: 0;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.score {
+  margin: 8px 0 0;
+  font-size: 56px;
+  line-height: 1;
+}
+
+.result.pass .verdict,
+.result.pass .score {
+  color: var(--pass);
+}
+
+.result.fail .verdict,
+.result.fail .score {
+  color: var(--fail);
+}
+
+.landlord {
+  display: none;
+  margin: 22px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--fail);
+  color: var(--fail);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.result.fail .landlord,
+.result.pass .landlord {
+  display: block;
+}
+
+.result.pass .landlord {
+  border-color: var(--pass);
+  color: var(--pass);
+}
+
+@media (max-width: 880px) {
+  main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+}
